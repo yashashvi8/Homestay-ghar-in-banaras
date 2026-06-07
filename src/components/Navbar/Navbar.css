@@ -1,0 +1,106 @@
+/* The main navbar container */
+.navbar {
+  position: fixed;         /* stays at top even when you scroll */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;           /* sits above everything else on the page */
+  display: flex;           /* puts children in a row */
+  align-items: center;     /* vertically centers everything */
+  justify-content: space-between; /* logo left, links center, button right */
+  padding: var(--space-sm) var(--space-xl);
+  background: rgba(255, 252, 247, 0.92); /* slightly transparent warm white */
+  backdrop-filter: blur(12px); /* frosted glass effect — blurs what's behind */
+  border-bottom: 1px solid var(--color-border);
+  opacity: 0; /* starts invisible — Anime.js will fade it in */
+}
+/* Logo area — image + text side by side */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);   /* small gap between logo image and text */
+}
+
+.logo-img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;    /* keeps image proportions, no cropping */
+  border-radius: var(--radius-sm);
+}
+
+/* The two-line text next to logo */
+.logo-text {
+  display: flex;
+  flex-direction: column;  /* stacks "Ghar in" above "BANARAS" */
+  line-height: 1.1;
+}
+
+.logo-ghar {
+  font-family: var(--font-accent);  /* Kalam handwritten font */
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.logo-banaras {
+  font-family: var(--font-heading);  /* Playfair Display */
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-primary);       /* your sunrise orange */
+  letter-spacing: 0.08em;            /* slightly spaced out letters */
+}
+/* The links list */
+.navbar-links {
+  display: flex;
+  list-style: none;        /* removes the bullet points from <ul> */
+  gap: var(--space-lg);    /* space between each link */
+}
+
+/* Individual nav link */
+.nav-link {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-body);
+  opacity: 0;              /* starts invisible for Anime.js stagger */
+  position: relative;      /* needed for the underline effect below */
+  transition: var(--transition);
+}
+
+/* Animated underline on hover */
+.nav-link::after {
+  content: '';             /* creates an empty element we can style */
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;               /* starts with no width */
+  height: 2px;
+  background: var(--color-primary);
+  transition: width 0.3s ease; /* animates width smoothly */
+}
+
+/* On hover — expand the underline to full width */
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+}
+/* Book Now button */
+.nav-book-btn {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: white;
+  background: var(--color-primary);
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-full);  /* pill shape */
+  transition: var(--transition);
+  letter-spacing: 0.03em;
+}
+
+.nav-book-btn:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);        /* floats up slightly on hover */
+  box-shadow: 0 6px 20px var(--color-shadow);
+}

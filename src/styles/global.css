@@ -1,0 +1,116 @@
+/* ===== GHAR IN BANARAS — DESIGN SYSTEM ===== */
+:root {
+
+  /* ── COLORS ── */
+
+  /* Backgrounds - inspired by your cream walls & morning light */
+  --color-bg:           #FFFCF7;   /* warm morning white */
+  --color-bg-alt:       #FFF5E6;   /* soft sunrise cream */
+  --color-surface:      #FFFFFF;   /* pure white for cards */
+
+  /* Primary - the golden Ganga sunrise (your hero photo!) */
+  --color-primary:      #E8873A;   /* sunrise orange */
+  --color-primary-light:#F5A96B;   /* soft dawn glow */
+  --color-primary-dark: #C4621A;   /* deep sunset */
+
+  /* Accent - your room's quirky purple! */
+  --color-accent:       #7B6BAE;   /* room purple */
+  --color-accent-light: #A99DD4;   /* soft lavender */
+  --color-accent-dark:  #574D85;   /* deep purple */
+
+  /* Ganga Blue - the river & sky in your photos */
+  --color-ganga:        #7EB8C9;   /* Ganga water blue */
+  --color-ganga-light:  #B8D9E4;   /* morning sky */
+  --color-ganga-dark:   #4A8FA3;   /* deep river */
+
+  /* Earth - the sandy banks of Ganga */
+  --color-earth:        #8B6914;   /* golden sand */
+  --color-earth-light:  #C4A882;   /* light sand */
+
+  /* Text */
+  --color-text-primary: #1A0A00;   /* near black warm */
+  --color-text-body:    #3D2B1F;   /* warm dark brown */
+  --color-text-muted:   #8C7060;   /* muted warm grey */
+
+  /* UI */
+  --color-border:       #EDD9C0;   /* warm beige */
+  --color-shadow:       rgba(232, 135, 58, 0.15); /* sunrise tinted shadow */
+
+  /* ── TYPOGRAPHY ── */
+  --font-heading:       'Playfair Display', serif;  /* elegant, literary */
+  --font-body:          'Inter', sans-serif;         /* clean, trustworthy */
+  --font-accent:        'Kalam', cursive;            /* handwritten, Indian feel */
+
+  /* Font Sizes */
+  --text-xs:    0.75rem;
+  --text-sm:    0.875rem;
+  --text-base:  1rem;
+  --text-lg:    1.125rem;
+  --text-xl:    1.25rem;
+  --text-2xl:   1.5rem;
+  --text-3xl:   1.875rem;
+  --text-4xl:   2.25rem;
+  --text-5xl:   3rem;
+  --text-6xl:   3.75rem;
+
+  /* Spacing */
+  --space-xs:   0.5rem;
+  --space-sm:   1rem;
+  --space-md:   1.5rem;
+  --space-lg:   2rem;
+  --space-xl:   3rem;
+  --space-2xl:  5rem;
+  --space-3xl:  8rem;
+
+  /* Border Radius */
+  --radius-sm:   0.375rem;
+  --radius-md:   0.75rem;
+  --radius-lg:   1.5rem;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition:      all 0.3s ease;
+  --transition-slow: all 0.6s ease;
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: var(--font-body);
+}
