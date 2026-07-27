@@ -3,7 +3,7 @@
 // No images — everything is drawn with SVG shapes and CSS animations
 // SVG = Scalable Vector Graphics — like drawing with code
 // It scales perfectly to any screen size without pixelation
-
+import '../../styles/GangaScene.css'
 function GangaScene() {
   return (
     <svg

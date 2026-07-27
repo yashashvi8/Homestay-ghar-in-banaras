@@ -1,46 +1,29 @@
-// Step 1 — Import things we need
-import { useEffect, useRef } from 'react'
-import { animate, stagger } from 'animejs'
+import { useState, useEffect } from 'react'
 import logo from '../../assets/images/logo.jpeg'
-import './Navbar.css'
+import '../../styles/Navbar.css'
 
-// Step 2 — Define the component
-function Navbar(){
-
-  // useRef now has a TYPE PARAMETER — useRef<HTMLElement>(null)
-  // This tells TypeScript exactly what kind of DOM element this ref will point to
-  // HTMLElement is the type for any generic HTML element (div, nav, section etc.)
-  const navRef = useRef<HTMLElement>(null)
+function Navbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)//false as mobile menu is closed
+  const [isScrolled, setIsScrolled] = useState<boolean>(false)//false means user has not scrolled enough
 
   useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50)
+    }
 
-    // TypeScript problem: navRef.current could still be null
-    // (if somehow the component unmounted before useEffect ran)
-    // So we CHECK first — this is called a "null guard" or "null check"
-    if (!navRef.current) return
-
-    // Now TypeScript is 100% sure navRef.current is a real HTMLElement
-    // So it allows us to pass it to animate()
-    animate(navRef.current, {
-      translateY: [-60, 0],
-      opacity: [0, 1],
-      duration: 800,
-      easing: 'easeOutExpo',
-    })
-
-    animate('.nav-link', {
-      translateY: [-20, 0],
-      opacity: [0, 1],
-      duration: 600,
-      delay: stagger(100),
-      easing: 'easeOutQuad',
-    })
-
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)//Cleanup listner so when page changes everything cleans up
   }, [])
 
-  // Step 3 — Return JSX
+//  Till now this happens -> React renders the component.
+// -> useEffect registers the scroll listener.
+// -> The browser calls handleScroll() whenever the user scrolls.
+
+  const toggleMenu = () => setIsMenuOpen((prev) => !prev) //this checks if menu open, true->false->true->false
+  const closeMenu = () => setIsMenuOpen(false)
+
   return (
-    <nav ref={navRef} className="navbar">
+    <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
 
       <div className="navbar-logo">
         <img src={logo} alt="Ghar In Banaras Logo" className="logo-img" />
@@ -50,17 +33,30 @@ function Navbar(){
         </div>
       </div>
 
-      <ul className="navbar-links">
-        <li><a href="#home"    className="nav-link">Home</a></li>
-        <li><a href="#about"   className="nav-link">Our Story</a></li>
-        <li><a href="#rooms"   className="nav-link">The Room</a></li>
-        <li><a href="#gallery" className="nav-link">Gallery</a></li>
-        <li><a href="#contact" className="nav-link">Contact</a></li>
+      <ul className={`navbar-links ${isMenuOpen ? 'open' : ''}`}>
+        <li><a href="#home"    className="nav-link" onClick={closeMenu}>Home</a></li>
+        <li><a href="#about"   className="nav-link" onClick={closeMenu}>Our Story</a></li>
+        <li><a href="#rooms"   className="nav-link" onClick={closeMenu}>The Room</a></li>
+        <li><a href="#gallery" className="nav-link" onClick={closeMenu}>Gallery</a></li>
+        <li><a href="#contact" className="nav-link" onClick={closeMenu}>Contact</a></li>
       </ul>
 
-      <a href="#booking" className="nav-book-btn">
+      {/* desktop screen */}
+      <a href="#booking" className="nav-book-btn nav-book-btn-desktop">
         Book Now
       </a>
+
+      {/* mobile screen */}
+      <button
+        className={`hamburger ${isMenuOpen ? 'active' : ''}`}
+        onClick={toggleMenu}
+        aria-label="Toggle navigation menu"
+        aria-expanded={isMenuOpen}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
     </nav>
   )

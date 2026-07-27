@@ -7,7 +7,7 @@ import { animate } from 'animejs'
 
 // The one image used in this section — sunrise from the balcony
 import sunriseImg from '../../assets/images/Sunrise-Balcony.jpeg'
-
+import ownerImg from '../../assets/images/Owner.jpg'
 
 import './About.css'
 
@@ -160,11 +160,11 @@ function About() {
             <div className="about-signature-photo">
               {/* Replace src with your actual photo import when ready */}
               {/* e.g. import ownerImg from '../../assets/images/owner.jpeg' */}
-              <div className="about-signature-photo-placeholder" />
+              <img src={ownerImg} alt="Yashasvi Chaturvedi" />
             </div>
             <div className="about-signature-text">
               {/* Kalam font is our handwritten accent font — perfect for a signature feel */}
-              <span className="about-signature-name">[Your Name]</span>
+              <span className="about-signature-name">[Yashasvi Chaturvedi]</span>
               <span className="about-signature-role">Host · Ghar In Banaras</span>
             </div>
           </div>

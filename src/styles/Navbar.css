@@ -1,0 +1,235 @@
+/* ── NAVBAR ── */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-xl);
+  background: rgba(255, 252, 247, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  animation: navSlideDown 0.8s ease forwards; /* slide down on page load */
+}
+
+/* navbar slides from above into place */
+@keyframes navSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* navbar becomes smaller and more solid once user scrolls */
+.navbar.scrolled {
+  padding: 0.6rem var(--space-xl);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  background: rgba(255, 252, 247, 0.98);
+}
+
+/* ── LOGO ── */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.logo-img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-ghar {
+  font-family: var(--font-accent);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.logo-banaras {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.08em;
+}
+
+/* ── NAV LINKS ── */
+
+.navbar-links {
+  display: flex;
+  list-style: none;
+  gap: var(--space-lg);
+}
+
+/* each link fades in one after another */
+.navbar-links li {
+  animation: linkFadeIn 0.6s ease forwards;
+  opacity: 0;
+}
+
+/* delay increases per link, creating the stagger effect */
+.navbar-links li:nth-child(1) { animation-delay: 200ms; }
+.navbar-links li:nth-child(2) { animation-delay: 300ms; }
+.navbar-links li:nth-child(3) { animation-delay: 400ms; }
+.navbar-links li:nth-child(4) { animation-delay: 500ms; }
+.navbar-links li:nth-child(5) { animation-delay: 600ms; }
+
+@keyframes linkFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-body);
+  position: relative;
+  transition: var(--transition);
+}
+
+/* underline that grows in on hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+}
+
+/* ── BOOK NOW BUTTON ── */
+
+.nav-book-btn {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: white;
+  background: var(--color-primary);
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-full);
+  transition: var(--transition);
+  letter-spacing: 0.03em;
+  animation: linkFadeIn 0.6s ease forwards; /* fades in last, after the links */
+  opacity: 0;
+  animation-delay: 700ms;
+}
+
+.nav-book-btn:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--color-shadow);
+}
+
+/* ── HAMBURGER BUTTON (mobile menu toggle) ── */
+
+/* hidden on desktop, shown only on mobile */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* turns the 3 lines into an X when menu is open */
+.hamburger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── MOBILE SCREEN (768px and below) ── */
+
+@media (max-width: 768px) {
+
+  /* show hamburger only on mobile */
+  .hamburger {
+    display: flex;
+  }
+
+  /* hide desktop Book Now button on mobile */
+  .nav-book-btn-desktop {
+    display: none;
+  }
+
+  /* links become a side panel instead of a horizontal row */
+  .navbar-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    max-width: 300px;
+    height: 100vh;
+    background: rgba(255, 252, 247, 0.98);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-xl);
+    transition: right 0.4s ease;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.1);
+  }
+
+  /* slides panel into view when open */
+  .navbar-links.open {
+    right: 0;
+  }
+
+  /* skip entrance animation on mobile, menu should appear instantly */
+  .navbar-links li {
+    animation: none;
+    opacity: 1;
+  }
+}
