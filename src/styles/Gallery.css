@@ -1,0 +1,226 @@
+/* ── GALLERY SECTION ── */
+
+.gallery {
+  padding: 120px var(--space-xl);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.gallery-tagline {
+  text-align: center;
+  margin-bottom: 60px;
+  animation: fadeSlideUp 0.8s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery-label {
+  font-family: var(--font-accent);
+  font-size: 1rem;
+  color: var(--color-primary);
+  letter-spacing: 0.15em;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.gallery-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.gallery-heading em {
+  color: var(--color-primary);
+  font-style: italic;
+}
+
+/* ── CAROUSEL ── */
+
+.gallery-carousel {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* horizontal scroll track — scroll-snap makes it stop neatly on each image */
+.gallery-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px;
+  scrollbar-width: none; /* hides scrollbar on firefox */
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none; /* hides scrollbar on chrome/safari */
+}
+
+.gallery-item {
+  flex: 0 0 auto;
+  width: 320px;
+  aspect-ratio: 4 / 3;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.gallery-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover .gallery-thumb {
+  transform: scale(1.06);
+}
+
+/* left/right arrow buttons that scroll the track */
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 1.8rem;
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px var(--color-shadow);
+  transition: var(--transition);
+}
+
+.carousel-nav:hover {
+  background: var(--color-primary);
+  color: white;
+}
+
+.carousel-nav-left {
+  left: -24px;
+}
+
+.carousel-nav-right {
+  right: -24px;
+}
+
+/* ── LIGHTBOX ── */
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: overlayFadeIn 0.3s ease forwards;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.lightbox-img {
+  max-width: 85%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+  font-size: 2.5rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.lightbox-arrow:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.lightbox-prev {
+  left: 24px;
+}
+
+.lightbox-next {
+  right: 24px;
+}
+
+/* ── MOBILE SCREEN (768px and below) ── */
+
+@media (max-width: 768px) {
+
+  .gallery {
+    padding: 80px var(--space-md);
+  }
+
+  .gallery-item {
+    width: 240px;
+  }
+
+  /* arrow buttons take up too much space on mobile, native swipe works fine */
+  .carousel-nav {
+    display: none;
+  }
+
+  .lightbox-arrow {
+    width: 44px;
+    height: 44px;
+    font-size: 2rem;
+  }
+
+  .lightbox-prev {
+    left: 8px;
+  }
+
+  .lightbox-next {
+    right: 8px;
+  }
+
+  .lightbox-close {
+    top: 16px;
+    right: 16px;
+  }
+}

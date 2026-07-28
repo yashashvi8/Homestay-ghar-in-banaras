@@ -6,10 +6,10 @@ import { useEffect, useRef } from 'react'
 import { animate } from 'animejs'
 
 // The one image used in this section — sunrise from the balcony
-import sunriseImg from '../../assets/images/Sunrise-Balcony.jpeg'
+import sunriseImg from '../../assets/images/Sunrise-Balcony.png'
 import ownerImg from '../../assets/images/Owner.jpg'
 
-import './About.css'
+import '../../styles/About.css'
 
 function About() {
 

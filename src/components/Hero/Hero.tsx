@@ -1,4 +1,4 @@
-import sunriseImg from '../../assets/images/Sunrise-Balcony.jpeg'
+import sunriseImg from '../../assets/images/Sunrise-Balcony.png'
 import '../../styles/Hero.css'
 
 function Hero() {
